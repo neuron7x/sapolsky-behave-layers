@@ -21,7 +21,7 @@ jobs:
       BNSYN_USE_TORCH: '0'
       ARM: ${{ matrix.arm }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -31,7 +31,7 @@ jobs:
           git show ddbb0bac78a4475c609e79df2f8465361cb03beb:experiments/cneh_exp_05a/PROTOCOL.md | cmp - experiments/cneh_exp_05a/PROTOCOL.md
           git merge-base --is-ancestor 8cd266c51d9b0ae495e42557dd5da2d5a443dbbd HEAD
           git diff --exit-code 8cd266c51d9b0ae495e42557dd5da2d5a443dbbd HEAD -- experiments/cneh_exp_05 experiments/cneh_exp_04g experiments/cneh_exp_04f_audit experiments/cneh_exp_04f experiments/cneh_exp_04e experiments/cneh_exp_04d experiments/cneh_exp_04c experiments/cneh_exp_04b experiments/cneh_exp_03 experiments/cneh_exp_01
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: neuron7x/bnsyn-phase-controlled-emergent-dynamics
           ref: c1de425ce4ece362e7f2feb2d9f24da5d3231014
@@ -75,7 +75,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065

@@ -22,7 +22,7 @@ jobs:
       MKL_NUM_THREADS: '1'
       BNSYN_USE_TORCH: '0'
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -30,7 +30,7 @@ jobs:
         run: |
           git show 75bf7391d736b03e0a930ee7b61cb0ca46b469bf:experiments/cneh_exp_03/protocol.json | cmp - experiments/cneh_exp_03/protocol.json
           git show 6485be9e718c62ae869192d905e27200cee1fbe6:experiments/cneh_exp_03/PREREGISTRATION.md | cmp - experiments/cneh_exp_03/PREREGISTRATION.md
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: neuron7x/bnsyn-phase-controlled-emergent-dynamics
           ref: c1de425ce4ece362e7f2feb2d9f24da5d3231014
@@ -85,7 +85,7 @@ jobs:
       MKL_NUM_THREADS: '1'
       BNSYN_USE_TORCH: '0'
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -93,7 +93,7 @@ jobs:
         run: |
           git show 739506c8265ac81678a8061343eb2ddcefec1120:experiments/cneh_exp_03/gain_protocol.json | cmp - experiments/cneh_exp_03/gain_protocol.json
           git show 090985ca9439d85d1c26f69176e4b2c8bc07b58d:experiments/cneh_exp_03/gain_preregistration.md | cmp - experiments/cneh_exp_03/gain_preregistration.md
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: neuron7x/bnsyn-phase-controlled-emergent-dynamics
           ref: c1de425ce4ece362e7f2feb2d9f24da5d3231014

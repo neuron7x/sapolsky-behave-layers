@@ -21,13 +21,13 @@ jobs:
       MKL_NUM_THREADS: '1'
       BNSYN_USE_TORCH: '0'
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
       - name: Verify prospective protocol
         run: git show 1d03a353b798b66eb118e33e9802ffabda1877e4:experiments/cneh_exp_04b/PREREGISTRATION.md | cmp - experiments/cneh_exp_04b/PREREGISTRATION.md
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: neuron7x/bnsyn-phase-controlled-emergent-dynamics
           ref: c1de425ce4ece362e7f2feb2d9f24da5d3231014
