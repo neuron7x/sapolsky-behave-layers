@@ -29,7 +29,7 @@ jobs:
           git merge-base --is-ancestor 776be855babefc9dd059dc41dfb5a1423cb464cb HEAD
           git show 776be855babefc9dd059dc41dfb5a1423cb464cb:experiments/cneh_exp_05j/PROTOCOL.md | cmp - experiments/cneh_exp_05j/PROTOCOL.md
           git diff --exit-code 7e2d8de6ef8ffd4864db96bf436dc00bec8176c1 HEAD -- experiments/cneh_exp_05h experiments/cneh_exp_05v experiments/cneh_exp_05d experiments/cneh_exp_05t experiments/cneh_exp_05n experiments/cneh_exp_05 scripts/cneh_promotion_gate.py
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Install locked numerical dependencies and retrieve exact reference
@@ -68,7 +68,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Retrieve all sealed parent references and same-run candidates

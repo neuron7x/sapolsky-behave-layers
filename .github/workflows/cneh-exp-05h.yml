@@ -29,7 +29,7 @@ jobs:
           git merge-base --is-ancestor 5f643402038c6a4a9b53010d38980b1ece271d9a HEAD
           git show 5f643402038c6a4a9b53010d38980b1ece271d9a:experiments/cneh_exp_05h/PROTOCOL.md | cmp - experiments/cneh_exp_05h/PROTOCOL.md
           git diff --exit-code fcee15741f55aa8288a82662ee73d68fc4ac79d9 HEAD -- experiments/cneh_exp_05v experiments/cneh_exp_05d experiments/cneh_exp_05t experiments/cneh_exp_05n experiments/cneh_exp_05 experiments/cneh_exp_04g scripts/cneh_promotion_gate.py
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Install frozen numerical dependencies and retrieve sealed panel
@@ -65,7 +65,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Install locked numerical dependencies and retrieve same-run artifacts

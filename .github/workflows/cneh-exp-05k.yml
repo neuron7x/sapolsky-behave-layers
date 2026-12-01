@@ -17,7 +17,7 @@ jobs:
           git merge-base --is-ancestor 54d4f71fed3066f17af5be3d793c5b832d93e821 HEAD
           git show 54d4f71fed3066f17af5be3d793c5b832d93e821:experiments/cneh_exp_05k/PROTOCOL.md | cmp - experiments/cneh_exp_05k/PROTOCOL.md
           git diff --exit-code aafb850a21c95f26f3b4c4425f7ed2578718fe83 HEAD -- experiments/cneh_exp_05h experiments/cneh_exp_05v experiments/cneh_exp_05d experiments/cneh_exp_05 scripts/cneh_promotion_gate.py
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
       - name: Exact rational and fail-closed contract falsification

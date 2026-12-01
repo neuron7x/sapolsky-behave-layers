@@ -46,7 +46,7 @@ jobs:
           git diff --name-status "$BASE_SHA" HEAD | sort > /tmp/actual
           printf 'A\t%s\n' '.github/workflows/cneh-exp-06j.yml' 'experiments/cneh_exp_06j/PROTOCOL.md' 'experiments/cneh_exp_06j/kernel.py' 'experiments/cneh_exp_06j/panel.py' 'experiments/cneh_exp_06j/run.py' 'tests/test_cneh_exp_06j.py' | sort > /tmp/expected
           diff -u /tmp/expected /tmp/actual
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Authenticate sealed I aggregate
@@ -86,7 +86,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Retrieve exact-attempt native evidence

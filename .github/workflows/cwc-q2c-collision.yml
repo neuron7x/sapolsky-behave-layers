@@ -37,7 +37,7 @@ jobs:
           git diff --name-status "$BASE_SHA" HEAD | sort > /tmp/q2c-actual
           printf 'A\t%s\n' '.github/workflows/cwc-q2c-collision.yml' 'experiments/cwc_collision/PROTOCOL.md' 'experiments/cwc_collision/audit.py' 'tests/test_cwc_collision_audit.py' | sort > /tmp/q2c-expected
           diff -u /tmp/q2c-expected /tmp/q2c-actual
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Normal and optimized engineering falsifiers

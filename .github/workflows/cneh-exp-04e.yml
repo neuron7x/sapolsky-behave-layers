@@ -23,7 +23,7 @@ jobs:
           git merge-base --is-ancestor 0310445d88474f07a455dbc3a7cbdcc8a3ff466f HEAD
           git show 0310445d88474f07a455dbc3a7cbdcc8a3ff466f:experiments/cneh_exp_04e/PROTOCOL.md | cmp - experiments/cneh_exp_04e/PROTOCOL.md
           git diff --exit-code 5a6920609579f87008affe8a2bf90b8b8e8e9ac2 HEAD -- experiments/cneh_exp_04d experiments/cneh_exp_04c experiments/cneh_exp_04b experiments/cneh_exp_03 experiments/cneh_exp_01 tests/test_cneh_exp_04d.py .github/workflows/cneh-exp-04d.yml
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
       - name: Qualify attribution reducer

@@ -38,7 +38,7 @@ jobs:
           git show b0b915a3659db56c1dbb5714822db762b8129d1f:experiments/cneh_exp_06c/PROTOCOL.md | cmp - experiments/cneh_exp_06c/PROTOCOL.md
           git diff --exit-code aacd559e4d80179c8e3a6256c3501598eeacd3bf HEAD -- 'experiments/cneh_exp_05*' experiments/cneh_exp_06a experiments/cneh_exp_06b scripts/cneh_promotion_gate.py
           test "$(uname -m)" = "$ARCH"
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Retrieve immutable negative evidence
@@ -65,7 +65,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Retrieve parent and both native payloads

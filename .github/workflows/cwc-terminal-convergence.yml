@@ -39,7 +39,7 @@ jobs:
           git diff --name-status "$BASE_SHA" HEAD | sort > /tmp/actual
           printf 'A\t%s\n' '.github/workflows/cwc-terminal-convergence.yml' 'CWC_CLOSURE.md' 'experiments/cwc_closure/AGENT_PROMPTS.md' 'experiments/cwc_closure/BIBLIOGRAPHY.md' 'experiments/cwc_closure/PLAN.json' 'experiments/cwc_closure/PROTOCOL.md' 'experiments/cwc_closure/preflight.py' 'tests/test_cwc_terminal_preflight.py' | sort > /tmp/expected
           diff -u /tmp/expected /tmp/actual
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Independent engineering controls and optimized replay

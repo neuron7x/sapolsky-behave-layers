@@ -24,7 +24,7 @@ jobs:
           ref: c1de425ce4ece362e7f2feb2d9f24da5d3231014
           path: external/bnsyn
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install only minimal reference neuron mathematics
