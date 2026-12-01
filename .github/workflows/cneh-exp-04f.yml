@@ -19,7 +19,7 @@ jobs:
       MKL_NUM_THREADS: '1'
       BNSYN_USE_TORCH: '0'
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -28,7 +28,7 @@ jobs:
           git merge-base --is-ancestor 025cba728e0c8c70db76259136956df95113100f HEAD
           git show 025cba728e0c8c70db76259136956df95113100f:experiments/cneh_exp_04f/PREREGISTRATION.md | cmp - experiments/cneh_exp_04f/PREREGISTRATION.md
           git diff --exit-code 734ab20f7ed4c632772509303bb703f34b5da295 HEAD -- experiments/cneh_exp_04d experiments/cneh_exp_04c experiments/cneh_exp_04b experiments/cneh_exp_04e experiments/cneh_exp_03 experiments/cneh_exp_01
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: neuron7x/bnsyn-phase-controlled-emergent-dynamics
           ref: c1de425ce4ece362e7f2feb2d9f24da5d3231014
