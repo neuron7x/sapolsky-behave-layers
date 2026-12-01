@@ -46,7 +46,7 @@ jobs:
           printf '%s\n' '.github/workflows/cneh-exp-06i.yml' 'experiments/cneh_exp_06i/PROTOCOL.md' 'experiments/cneh_exp_06i/AUDIT.md' 'experiments/cneh_exp_06i/panel.py' 'experiments/cneh_exp_06i/solver.py' 'experiments/cneh_exp_06i/run.py' 'tests/test_cneh_exp_06i.py' | sort > /tmp/expected
           diff -u /tmp/expected /tmp/actual
           test "$(uname -m)" = "$ARCH"
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Authenticate sealed parent H evidence
@@ -86,7 +86,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Retrieve exact-attempt native evidence

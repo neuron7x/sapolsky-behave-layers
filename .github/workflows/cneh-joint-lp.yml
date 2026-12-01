@@ -47,7 +47,7 @@ jobs:
           git diff --name-status "$BASE_SHA" HEAD | sort > /tmp/actual
           printf 'A\t%s\n' '.github/workflows/cneh-joint-lp.yml' 'AGENTS.md' 'experiments/cneh_joint_lp/PROTOCOL.md' 'experiments/cneh_joint_lp/BIBLIOGRAPHY.md' 'experiments/cneh_joint_lp/HANDOFF.json' 'experiments/cneh_joint_lp/kernel.py' 'experiments/cneh_joint_lp/search.py' 'experiments/cneh_joint_lp/panel.py' 'experiments/cneh_joint_lp/run.py' 'tests/test_cneh_joint_lp.py' | sort > /tmp/expected
           diff -u /tmp/expected /tmp/actual
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Authenticate sealed J aggregate
@@ -88,7 +88,7 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Retrieve exact-attempt native evidence

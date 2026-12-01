@@ -20,7 +20,7 @@ jobs:
           git merge-base --is-ancestor 16fd695c4c088e790f6de4d7edb55d594b52d6d2 HEAD
           git show 16fd695c4c088e790f6de4d7edb55d594b52d6d2:experiments/cneh_exp_05v/PROTOCOL.md | cmp - experiments/cneh_exp_05v/PROTOCOL.md
           git diff --exit-code d226e5116f81b423c0678cac7838d52fbf96b110 HEAD -- experiments/cneh_exp_05d experiments/cneh_exp_05n experiments/cneh_exp_05t experiments/cneh_exp_05 experiments/cneh_exp_04g scripts/cneh_promotion_gate.py
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Retrieve externally anchored corrected and forensic artifacts

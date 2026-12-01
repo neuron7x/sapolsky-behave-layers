@@ -36,7 +36,7 @@ jobs:
           git diff --name-status "$BASE_SHA" HEAD | sort > /tmp/q2b-actual
           printf 'A\t%s\n' '.github/workflows/cwc-q2b-source-custody.yml' 'experiments/cwc_source_admission/PROTOCOL.md' 'experiments/cwc_source_admission/acquisition.py' 'experiments/cwc_source_admission/collision_delta.py' 'experiments/cwc_source_admission/custody.py' 'experiments/cwc_source_admission/verify_receipt.py' 'tests/test_cwc_source_custody.py' | sort > /tmp/q2b-expected
           diff -u /tmp/q2b-expected /tmp/q2b-actual
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.16'
       - name: Download the exact qualified historical audit artifact
