@@ -64,7 +64,7 @@ jobs:
           (cd /tmp/cneh05n-baseline && sha256sum install.json run-1.json run-2.json > SHA256SUMS && sha256sum --strict -c SHA256SUMS)
       - name: Preserve default profile
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05n-${{ matrix.worker }}-DEFAULT
           path: /tmp/cneh05n-default/
@@ -72,7 +72,7 @@ jobs:
           retention-days: 90
       - name: Preserve baseline profile
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05n-${{ matrix.worker }}-BASELINE
           path: /tmp/cneh05n-baseline/
@@ -109,7 +109,7 @@ jobs:
           exit "$first"
       - name: Preserve aggregate verdict including exact failures
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05n-aggregate
           path: /tmp/cneh05n/

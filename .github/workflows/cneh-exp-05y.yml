@@ -44,7 +44,7 @@ jobs:
           python -m experiments.cneh_exp_05y.run manifest --out /tmp/generated.json
           cmp /tmp/generated.json /tmp/input/manifest.json
           echo "sha=cdd4a4b03af103436346c78aeb928241cef95e4c660f0ecb3dbcd2601568376d" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh05y-manifest
           path: /tmp/input/manifest.json
@@ -96,7 +96,7 @@ jobs:
         run: |
           /tmp/x-env/bin/python -m unittest discover -s tests -p test_cneh_exp_05j_roots.py -v
           /tmp/x-env/bin/python -m experiments.cneh_exp_05y.run preflight --manifest /tmp/input/manifest.json --manifest-sha "$INPUT_SHA" --arch "$ARCH" --install /tmp/install.json --out /tmp/preflight
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: cneh05y-preflight-${{ matrix.arch }}
@@ -146,7 +146,7 @@ jobs:
       - name: Fresh process sentinel replay and evidence seal
         run: /tmp/x-env/bin/python -m experiments.cneh_exp_05y.run repeat --manifest /tmp/input/manifest.json --manifest-sha "$INPUT_SHA" --arch "$ARCH" --shard "$SHARD" --install /tmp/install.json --out /tmp/x-result
       - name: Preserve complete or failed primary execution evidence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: cneh05y-${{ matrix.arch }}-${{ matrix.shard }}
@@ -184,7 +184,7 @@ jobs:
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern "cneh05y-*-$SHARD" --dir /tmp/profiles
       - name: Independent physical boundary recomputation and exact paired comparison
         run: /tmp/x-env/bin/python -m experiments.cneh_exp_05y.run pair --manifest /tmp/input/manifest.json --manifest-sha "$INPUT_SHA" --shard "$SHARD" --profiles /tmp/profiles --head "$HEAD_SHA" --run-id "$GITHUB_RUN_ID" --out /tmp/pair-result
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: cneh05y-pair-${{ matrix.shard }}
@@ -229,7 +229,7 @@ jobs:
           mkdir /tmp/forensic
           /tmp/x-env/bin/python -m experiments.cneh_exp_05y.forensic --arch "$ARCH" --manifest /tmp/input/manifest.json --archive /tmp/old.zip --out /tmp/forensic/report.json
           (cd /tmp/forensic && sha256sum report.json > SHA256SUMS)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh05y-forensic-${{ matrix.arch }}
           path: /tmp/forensic/
@@ -257,7 +257,7 @@ jobs:
           mkdir /tmp/forensic
           /tmp/x-env/bin/python -m experiments.cneh_exp_05y.forensic --profiles /tmp/profiles --out /tmp/forensic/report.json
           (cd /tmp/forensic && sha256sum report.json > SHA256SUMS)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh05y-forensic-aggregate
           path: /tmp/forensic/
@@ -297,7 +297,7 @@ jobs:
           done
       - name: Unsmoothed comparison against two independent reference solutions
         run: /tmp/x-env/bin/python -m experiments.cneh_exp_05y.reference --index "$INDEX" --archives /tmp/archives --out /tmp/reference
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh05y-reference-${{ matrix.index }}
           path: /tmp/reference/
@@ -326,7 +326,7 @@ jobs:
           python -m scripts.cneh_artifact_transport --spec y --run-id "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --head "$HEAD_SHA" --upstream-ok "$UPSTREAM_OK" --profiles /tmp/profiles --out /tmp/transport
       - name: Preserve exact transport or blocked receipt
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh05y-transport
           path: /tmp/transport/
@@ -344,7 +344,7 @@ jobs:
           exit "$status"
       - name: Preserve verdict including missing or divergent episodes
         if: always() && steps.retrieve.outcome == 'success'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh05y-aggregate
           path: /tmp/x-aggregate/

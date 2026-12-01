@@ -39,14 +39,14 @@ jobs:
           (cd /tmp/cneh-primary && sha256sum --check SHA256SUMS)
           python -c 'import json; from pathlib import Path; x=json.loads(Path("/tmp/cneh-primary/verdict.json").read_text()); assert x["phase"]=="PRIMARY" and x["verdict"]=="REPLICATION_NOT_TESTED" and not x["scientific_promotion_authorized"]'
       - name: Archive internal PRIMARY evidence (not blind replication)
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cneh-exp-01-internal-primary-SHA256-${{ matrix.python }}
           path: /tmp/cneh-primary/
           if-no-files-found: error
           retention-days: 90
       - name: Archive smoke proof
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cneh-exp-01-synthetic-smoke-${{ matrix.python }}
           path: /tmp/cneh-smoke/
@@ -65,7 +65,7 @@ jobs:
           fi
       - name: Archive qualification and falsification evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cneh-exp-01-engineering-qualification-${{ matrix.python }}
           path: |
@@ -86,7 +86,7 @@ jobs:
           fi
       - name: Archive measured resource vectors
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cneh-exp-01-metrology-${{ matrix.python }}
           path: /tmp/cneh-metrology/
@@ -140,7 +140,7 @@ jobs:
           /tmp/cneh-neural-venv/bin/python experiments/cneh_exp_01/math_mutation_check.py --reference /tmp/cneh-pr44-linear-reference.py --out /tmp/cneh-math-mutations
       - name: Archive neural integration and mathematical evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cneh-exp-01-pinned-neural-integration
           path: |

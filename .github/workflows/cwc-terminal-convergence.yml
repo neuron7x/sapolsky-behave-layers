@@ -65,7 +65,7 @@ jobs:
           timeout --kill-after=10s 300s python -B -m experiments.cwc_closure.preflight --root "$PWD" --cache "$PWD/.cwc-source-cache" --source-controls --receipt /tmp/cwc-closure-receipt/preflight.json
           printf '{"head":"%s","base":"%s","checkout":"%s","run_id":"%s","run_attempt":"%s"}\n' "$HEAD_SHA" "$BASE_SHA" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > /tmp/cwc-closure-receipt/identity.json
           (cd /tmp/cwc-closure-receipt && sha256sum preflight.json identity.json > SHA256SUMS && sha256sum --strict -c SHA256SUMS)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
         with:
           name: cwc-terminal-preflight-attempt-${{ github.run_attempt }}

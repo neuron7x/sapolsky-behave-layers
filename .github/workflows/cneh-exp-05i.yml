@@ -46,7 +46,7 @@ jobs:
           (cd /tmp/cneh05i && sha256sum --strict -c SHA256SUMS)
           python -m scripts.cneh_promotion_gate check-verdict --experiment CNEH-EXP-05I --verdict /tmp/cneh05i/report.json
       - name: Preserve complete causal evidence and witnesses
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05i-causal-identifiability-SHA256
           path: /tmp/cneh05i/

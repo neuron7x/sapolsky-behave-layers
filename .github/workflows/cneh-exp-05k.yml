@@ -31,7 +31,7 @@ jobs:
           python -m scripts.cneh_promotion_gate check-verdict --experiment CNEH-EXP-05K --verdict /tmp/cneh05k/report.json
           (cd /tmp/cneh05k && sha256sum report.json replay.json > SHA256SUMS && sha256sum --strict -c SHA256SUMS)
           python -c 'import json; r=json.load(open("/tmp/cneh05k/report.json")); print(json.dumps({"status_assignments":r["contract_tests"]["status_assignments"],"rejected":len(r["contract_tests"]["attacks_rejected"]),"admission":r["blind_cohort_admission"],"real_trust_roots":r["real_trust_roots"],"finite_bounds":[(x["horizon_ms"],x["approx_upper_fraction"]) for x in r["reachability"]["finite_horizons"]]},sort_keys=True))'
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05k-analytical-boundary
           path: /tmp/cneh05k/

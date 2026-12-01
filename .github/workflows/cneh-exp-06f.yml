@@ -69,7 +69,7 @@ jobs:
           cmp /tmp/panel/primary/payload.json /tmp/panel/replay/payload.json
           cmp /tmp/panel/primary/receipt.json /tmp/panel/replay/receipt.json
           sha256sum /tmp/panel/primary/payload.json /tmp/panel/replay/payload.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: ${{ !cancelled() && steps.panel.outcome != 'skipped' }}
         with:
           name: cneh06f-${{ matrix.arch }}-attempt-${{ github.run_attempt }}
@@ -103,7 +103,7 @@ jobs:
           timeout --kill-after=5s 240s python -m experiments.cneh_exp_06f.run aggregate --parent /tmp/parent.zip --profiles /tmp/profiles --head "$HEAD_SHA" --base "$BASE_SHA" --checkout "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --out /tmp/aggregate
           python -m scripts.cneh_promotion_gate check-verdict --experiment CNEH-EXP-06F --verdict /tmp/aggregate/report.json
           (cd /tmp/aggregate && sha256sum --strict -c SHA256SUMS)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh06f-aggregate-attempt-${{ github.run_attempt }}
           path: /tmp/aggregate/

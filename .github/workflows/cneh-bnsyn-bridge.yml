@@ -93,13 +93,13 @@ jobs:
           assert x["scientific_CNEH_promotion"] is False
           PY
       - name: Archive separate non-promotable AdEx stimulus calibration
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cneh-bnsyn-stimulus-calibration-SHA256
           path: /tmp/cneh-bnsyn-calibration
           retention-days: 90
       - name: Archive source-pinned real neuron bridge evidence
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cneh-bnsyn-live-source-pinned-SHA256
           path: /tmp/cneh-bnsyn-bridge

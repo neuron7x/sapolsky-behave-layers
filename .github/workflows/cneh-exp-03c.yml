@@ -53,7 +53,7 @@ jobs:
           (cd /tmp/cneh03c && sha256sum --strict -c SHA256SUMS)
       - name: Preserve evidence including any counterexample
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-03c-exact-state-SHA256
           path: |

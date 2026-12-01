@@ -71,7 +71,7 @@ jobs:
           test "$REPLAY_RC" -eq 0
           cmp /tmp/assurance/primary/report.json /tmp/assurance/replay/report.json
           cmp /tmp/assurance/primary/SHA256SUMS /tmp/assurance/replay/SHA256SUMS
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: ${{ !cancelled() && steps.assurance.outcome != 'skipped' }}
         with:
           name: assurance-cneh06e-${{ matrix.arch }}-attempt-${{ github.run_attempt }}
@@ -92,7 +92,7 @@ jobs:
           done
           sha256sum /tmp/result/payload.json /tmp/replay-1/payload.json /tmp/replay-2/payload.json
           echo "REPLAY_PASS: three independent processes, three hash seeds, one optimized interpreter; native $ARCH"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh06e-${{ matrix.arch }}-attempt-${{ github.run_attempt }}
           path: /tmp/result/
@@ -135,7 +135,7 @@ jobs:
           python -m experiments.cneh_exp_06e.run aggregate --parent /tmp/parent.zip --profiles /tmp/profiles --head "$HEAD_SHA" --run-id "$GITHUB_RUN_ID" --out /tmp/aggregate
           python -m scripts.cneh_promotion_gate check-verdict --experiment CNEH-EXP-06E --verdict /tmp/aggregate/report.json
           (cd /tmp/aggregate && sha256sum --strict -c SHA256SUMS)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh06e-aggregate-attempt-${{ github.run_attempt }}
           path: /tmp/aggregate/
@@ -193,7 +193,7 @@ jobs:
           test "$REPLAY_RC" -eq 0
           cmp /tmp/assurance/primary/report.json /tmp/assurance/replay/report.json
           cmp /tmp/assurance/primary/SHA256SUMS /tmp/assurance/replay/SHA256SUMS
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: ${{ !cancelled() && steps.assurance.outcome != 'skipped' }}
         with:
           name: assurance-cneh06e-${{ matrix.arch }}-attempt-${{ github.run_attempt }}
@@ -211,7 +211,7 @@ jobs:
           (cd /tmp/weekly && sha256sum payload.json > SHA256SUMS)
           printf '%s\n' 'REGRESSION_ONLY_NOT_SCIENTIFIC_ADMISSION' > /tmp/weekly/SCOPE
           git rev-parse HEAD > /tmp/weekly/HEAD
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh06e-weekly-${{ matrix.arch }}-attempt-${{ github.run_attempt }}
           path: /tmp/weekly/
