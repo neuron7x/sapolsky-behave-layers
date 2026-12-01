@@ -67,7 +67,7 @@ jobs:
           test "$REPLAY_RC" -eq 0
           cmp /tmp/panel/primary/payload.json /tmp/panel/replay/payload.json
           cmp /tmp/panel/primary/receipt.json /tmp/panel/replay/receipt.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: ${{ !cancelled() && steps.panel.outcome != 'skipped' }}
         with:
           name: cwc-ds01-${{ matrix.arch }}-attempt-${{ github.run_attempt }}
@@ -102,7 +102,7 @@ jobs:
           done
           timeout --kill-after=5s 180s python -m experiments.cwc_decision_sufficiency.run aggregate --profiles /tmp/profiles --out /tmp/aggregate
           (cd /tmp/aggregate && sha256sum --strict -c SHA256SUMS)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cwc-ds01-aggregate-attempt-${{ github.run_attempt }}
           path: /tmp/aggregate/

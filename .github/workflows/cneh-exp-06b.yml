@@ -68,7 +68,7 @@ jobs:
         run: |
           /tmp/b-env/bin/python -m experiments.cneh_exp_06b.run run --archives /tmp/archives --shard "$SHARD" --arch "$ARCH" --install /tmp/install.json --out /tmp/b-result
       - name: Preserve committed intervention evidence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: cneh06b-${{ matrix.arch }}-${{ matrix.shard }}
@@ -109,7 +109,7 @@ jobs:
           (cd /tmp/b-aggregate && sha256sum --strict -c SHA256SUMS)
           exit "$status"
       - name: Preserve scoped negative scientific result
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: cneh06b-aggregate

@@ -60,7 +60,7 @@ jobs:
           NPY_DISABLE_CPU_FEATURES="$DISABLE" /tmp/cneh05r-env/bin/python -m experiments.cneh_exp_05r.run --archive /tmp/cneh05.zip --source .cneh-inputs/bnsyn --worker "$WORKER" --profile BASELINE --out /tmp/cneh05r-baseline
       - name: Preserve default profile evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05r-${{ matrix.worker }}-DEFAULT
           path: /tmp/cneh05r-default/
@@ -68,7 +68,7 @@ jobs:
           retention-days: 90
       - name: Preserve baseline profile evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05r-${{ matrix.worker }}-BASELINE
           path: /tmp/cneh05r-baseline/
@@ -94,7 +94,7 @@ jobs:
           python -m experiments.cneh_exp_05r.run --profiles /tmp/profiles --out /tmp/cneh05r
           python -m experiments.cneh_exp_05r.run --profiles /tmp/profiles --out /tmp/cneh05r --verify
           (cd /tmp/cneh05r && sha256sum --strict -c SHA256SUMS)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05r-aggregate
           path: /tmp/cneh05r/

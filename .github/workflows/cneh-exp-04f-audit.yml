@@ -40,7 +40,7 @@ jobs:
           python -m experiments.cneh_exp_04f_audit.audit --archive /tmp/cneh04f.zip --out /tmp/cneh04f-audit.json --verify
           (cd /tmp && sha256sum cneh04f-audit.json > cneh04f-audit.sha256)
       - name: Preserve deterministic diagnostic evidence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-04f-failure-decomposition-SHA256
           path: |

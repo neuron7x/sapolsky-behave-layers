@@ -62,7 +62,7 @@ jobs:
         run: python -m scripts.cneh_evidence_admission admit --experiment CNEH-EXP-05 --input /tmp/cneh05 --before /tmp/cneh05-before.json --out /tmp/cneh05-admission.json
       - name: Preserve complete native traces and evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05-dual-control-SHA256
           path: |

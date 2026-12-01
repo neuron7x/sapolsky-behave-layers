@@ -72,7 +72,7 @@ jobs:
       - name: Execute interval-local runtime and adversarial prefix/restore panel
         run: /tmp/a-env/bin/python -m experiments.cneh_exp_06a.run run --archives /tmp/archives --case "$CASE" --arch "$ARCH" --install /tmp/install.json --out /tmp/a-result
       - name: Preserve raw committed frames and numerical verdict
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: cneh06a-${{ matrix.arch }}-${{ matrix.case }}
@@ -114,7 +114,7 @@ jobs:
           (cd /tmp/a-aggregate && sha256sum --strict -c SHA256SUMS)
           exit "$status"
       - name: Preserve finite scoped evidence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: cneh06a-aggregate

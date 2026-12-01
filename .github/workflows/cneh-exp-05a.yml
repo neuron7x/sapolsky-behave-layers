@@ -63,7 +63,7 @@ jobs:
           (cd /tmp/cneh05a && sha256sum --strict -c SHA256SUMS)
       - name: Preserve every valid or invalid diagnostic shard
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05a-shard-${{ matrix.arm }}
           path: /tmp/cneh05a/
@@ -91,7 +91,7 @@ jobs:
           python -m experiments.cneh_exp_05a.audit --shards /tmp/shards --out /tmp/cneh05a-aggregate --verify
           (cd /tmp/cneh05a-aggregate && sha256sum --strict -c SHA256SUMS)
       - name: Preserve aggregate evidence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05a-aggregate-SHA256
           path: /tmp/cneh05a-aggregate/

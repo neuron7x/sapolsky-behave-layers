@@ -56,13 +56,13 @@ jobs:
           assert m["all_world_budget_envelopes_pass"]
           PY
       - name: Publish externally replayable exploration bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cneh-exp-02-internal-primary-128world-SHA256
           path: /tmp/cneh02-primary
           retention-days: 90
       - name: Publish smoke negative-control bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cneh-exp-02-mechanism-smoke-SHA256
           path: /tmp/cneh02-smoke

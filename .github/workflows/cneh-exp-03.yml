@@ -58,14 +58,14 @@ jobs:
           /tmp/cneh03-env/bin/python -m experiments.cneh_exp_03.post_primary_audit --source .cneh-inputs/bnsyn --primary /tmp/cneh03-evidence --out /tmp/cneh03-temporal
           (cd /tmp/cneh03-temporal && sha256sum --strict -c SHA256SUMS)
       - name: Archive separate post-primary diagnostics
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-03-post-primary-temporal
           path: /tmp/cneh03-temporal/
           if-no-files-found: error
           retention-days: 90
       - name: Archive all outcomes including nulls
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-03-structural-paired-worlds
           path: |
@@ -117,7 +117,7 @@ jobs:
           /tmp/cneh03b-env/bin/python -m experiments.cneh_exp_03.gain_intervention --source .cneh-inputs/bnsyn --out /tmp/cneh03b --verify
           (cd /tmp/cneh03b && sha256sum --strict -c SHA256SUMS)
       - name: Archive separate EXP03B evidence and dependency receipt
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-03b-gain-path-SHA256
           path: |

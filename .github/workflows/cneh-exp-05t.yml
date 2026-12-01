@@ -42,7 +42,7 @@ jobs:
           (cd /tmp/cneh05t-admission && sha256sum attacks.json report.json > SHA256SUMS && sha256sum --strict -c SHA256SUMS)
       - name: Preserve independent admission
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05t-admission
           path: /tmp/cneh05t-admission/
@@ -110,7 +110,7 @@ jobs:
           (cd /tmp/cneh05t && sha256sum baseline.json default.json install.json no-icl.json > SHA256SUMS && sha256sum --strict -c SHA256SUMS)
       - name: Preserve raw prestate, poststate and operation evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05t-${{ matrix.worker }}
           path: /tmp/cneh05t/
@@ -138,7 +138,7 @@ jobs:
           python -m experiments.cneh_exp_05t.transition aggregate --profiles /tmp/profiles --out /tmp/cneh05t-result/report.json --verify
           python -m scripts.cneh_promotion_gate check-verdict --experiment CNEH-EXP-05T --verdict /tmp/cneh05t-result/report.json
           (cd /tmp/cneh05t-result && sha256sum report.json > SHA256SUMS && sha256sum --strict -c SHA256SUMS)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cneh-exp-05t-aggregate
           path: /tmp/cneh05t-result/
